@@ -9,9 +9,13 @@ import SwiftUI
 
 @main
 struct iOS_Design_PatternsApp: App {
-    var body: some Scene {
-        WindowGroup {
-            ContentView()
-        }
+  private let container = AppContainer()
+  
+  var body: some Scene {
+    WindowGroup {
+      FeaturesListView(
+        features: FeatureRegistry.makeFeatures(container: container)
+      )
     }
+  }
 }
