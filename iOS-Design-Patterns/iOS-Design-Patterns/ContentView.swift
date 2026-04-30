@@ -7,18 +7,29 @@
 
 import SwiftUI
 
-struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+struct FeaturesListView: View {
+  let features: [DemoFeature]
+  
+  var body: some View {
+    NavigationView {
+      ScrollView {
+        LazyVStack(spacing: 16) {
+          ForEach(features) { feature in
+            NavigationLink(destination: feature.makeView()) {
+              FeatureCardView(feature: feature)
+            }
+          }
         }
         .padding()
+      }
+      .navigationTitle(AppTextConstants.appNavigationTitle)
     }
+  }
 }
 
 #Preview {
-    ContentView()
+  let container = AppContainer()
+  return FeaturesListView(
+    features: FeatureRegistry.makeFeatures(container: container)
+  )
 }
