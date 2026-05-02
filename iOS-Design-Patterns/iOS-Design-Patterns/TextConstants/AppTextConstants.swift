@@ -13,5 +13,7 @@ enum AppTextConstants {
   static let networkingFeatureDescription = "Switchable networking layer with decoding abstraction"
   static let networkButtonTitle = "Load"
   static let cachingFeatureTitle = "Caching (Decorator)"
+  static let cachingFeatureButtonTitle = "Load (with cache)"
   static let cachingFeatureDescription = "Layered caching over network provider"
+  static let errorMessage = "Error"
 }
