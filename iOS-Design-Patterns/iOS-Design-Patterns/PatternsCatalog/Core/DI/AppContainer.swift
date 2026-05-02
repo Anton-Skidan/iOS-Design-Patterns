@@ -9,6 +9,5 @@ import Foundation
 
 final class AppContainer {
   let networkingDemo = NetworkingDemoContainer()
-  
-  /// let cachingDemo = CachingDemoContainer()
+  let cachingDemo = CachingDemoContainer()
 }

@@ -27,7 +27,9 @@ final class FeatureRegistry {
         title: AppTextConstants.cachingFeatureTitle,
         description: AppTextConstants.cachingFeatureDescription,
         makeView: {
-          AnyView(Text(AppTextConstants.cachingFeatureTitle))
+          AnyView(
+            container.cachingDemo.makeScreen()
+          )
         }
       )
     ]
